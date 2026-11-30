@@ -15,17 +15,17 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install official Xray core
         run: |
           set -euo pipefail
-          version=v26.7.11
+          version=v26.11.9
           url="https://github.com/XTLS/Xray-core/releases/download/$version/Xray-linux-64.zip"
           curl -fsSL --retry 3 "$url" -o /tmp/xray.zip
           curl -fsSL --retry 3 "$url.dgst" -o /tmp/xray.dgst
-          expected=$(grep -i 'SHA256' /tmp/xray.dgst | grep -Eo '[0-9a-fA-F]{64}' | head -n 1)
+          expected=$(grep -Ei 'SHA[- ]?(2[- ]?)?256' /tmp/xray.dgst | grep -Eo '[0-9a-fA-F]{64}' | head -n 1)
           echo "$expected  /tmp/xray.zip" | sha256sum -c -
           unzip -q /tmp/xray.zip xray -d /tmp/xray-bin
           sudo install -m 755 /tmp/xray-bin/xray /usr/local/bin/xray
