@@ -1,0 +1,28 @@
+name: Update Melo VPN
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - update.py
+      - .github/workflows/update.yml
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: melo-vpn-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 update.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subscription.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Update public VPN subscription"
+          git push
