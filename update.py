@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 SOURCE = "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt"
 TRACE = "https://www.cloudflare.com/cdn-cgi/trace"
-LIMIT, PER_COUNTRY, MAX_TESTS, WORKERS = 12, 2, 360, 12
+LIMIT, PER_COUNTRY, MAX_TESTS, WORKERS = 12, 2, 700, 20
 NAMES = {"DE":"Германия","NL":"Нидерланды","FR":"Франция","US":"США","GB":"Великобритания","JP":"Япония","FI":"Финляндия","SE":"Швеция","PL":"Польша","SG":"Сингапур","CA":"Канада","HK":"Гонконг","KR":"Южная Корея","CH":"Швейцария","AT":"Австрия","IT":"Италия","ES":"Испания","TR":"Турция","RU":"Россия","UA":"Украина","KZ":"Казахстан","AU":"Австралия","BR":"Бразилия","IN":"Индия","CZ":"Чехия","NO":"Норвегия","BE":"Бельгия","RO":"Румыния","TW":"Тайвань","AE":"ОАЭ","IL":"Израиль","ID":"Индонезия","VN":"Вьетнам","TH":"Таиланд","MY":"Малайзия","IE":"Ирландия","DK":"Дания","PT":"Португалия","BG":"Болгария","LT":"Литва","LV":"Латвия","EE":"Эстония","HU":"Венгрия","MX":"Мексика","ZA":"ЮАР","IS":"Исландия","MD":"Молдова","AM":"Армения","GE":"Грузия","RS":"Сербия","CY":"Кипр","GR":"Греция","NZ":"Новая Зеландия","CN":"Китай"}
 def decode(s):
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
@@ -139,7 +139,7 @@ def main():
             if item and item[1] not in seen:
                 seen.add(item[1])
                 items.append(item)
-        except (ValueError,TypeError,UnicodeError,KeyError):
+        except (ValueError,TypeError,UnicodeError,KeyError,AttributeError):
             continue
     if not items:
         raise RuntimeError("No compatible candidates from source")
