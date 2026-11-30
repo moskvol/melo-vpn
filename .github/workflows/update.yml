@@ -11,18 +11,32 @@ permissions:
   contents: write
 concurrency:
   group: melo-vpn-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: python3 update.py
-      - run: |
+      - name: Install official Xray core
+        run: |
+          set -euo pipefail
+          version=v26.7.11
+          url="https://github.com/XTLS/Xray-core/releases/download/$version/Xray-linux-64.zip"
+          curl -fsSL --retry 3 "$url" -o /tmp/xray.zip
+          curl -fsSL --retry 3 "$url.dgst" -o /tmp/xray.dgst
+          expected=$(grep -i 'SHA256' /tmp/xray.dgst | grep -Eo '[0-9a-fA-F]{64}' | head -n 1)
+          echo "$expected  /tmp/xray.zip" | sha256sum -c -
+          unzip -q /tmp/xray.zip xray -d /tmp/xray-bin
+          sudo install -m 755 /tmp/xray-bin/xray /usr/local/bin/xray
+          xray version
+      - name: Test real proxy connections
+        run: python3 update.py
+      - name: Publish only passing servers
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add subscription.txt
+          git add subscription.txt status.json
           git diff --cached --quiet && exit 0
-          git commit -m "Update public VPN subscription"
+          git commit -m "Publish tested VPN subscription"
           git push
