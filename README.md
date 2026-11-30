@@ -1,5 +1,7 @@
 # Melo VPN
 
-Подписка для Happ: https://raw.githubusercontent.com/moskvol/melo-vpn/main/subscription.txt
+Подписка Happ: https://raw.githubusercontent.com/moskvol/melo-vpn/main/subscription.txt
 
-До 12 серверов, не более двух на страну, с флагами и названиями стран. Обновление каждый час. Источник: [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions). Геолокация IPv4: [sapics/ip-location-db](https://github.com/sapics/ip-location-db), server-country (PDDL). Страны определяются приблизительно по IP сервера, а не по выходному IP. При ошибке обновления сохраняется предыдущий файл. Подключение через каждый VPN отдельно не проверяется. Серверы сторонних операторов, конфиденциальность не гарантируется.
+До 12 серверов, до двух на страну. Каждый час GitHub Actions проверяет до 360 совместимых публичных конфигураций через Xray и HTTPS Cloudflare Trace. Публикуются только прошедшие тест с отличающимся от прямого соединения внешним IP. Страна определяется по выходному IP; задержка измеряется на GitHub, не на устройстве пользователя. Если все кандидаты не прошли проверку, публикуется пустой список. При ошибке загрузки источника или инфраструктуры сохраняется предыдущий файл; смотрите status.json и Actions для актуальности проверки.
+
+Источник: [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions). Поддержка проверки: VLESS, Trojan и стандартные Shadowsocks с публичным IPv4. Серверы сторонних операторов; скорость, доступность из конкретной сети и конфиденциальность не гарантируются.
